@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srećan Rođendan KACCA</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            background-image: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+            font-family: 'Lato', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Lebdeći kružići u pozadini za atmosferu */
+        .blob {
+            position: absolute; filter: blur(40px); z-index: 0; opacity: 0.8;
+            animation: float 10s infinite alternate;
+        }
+        .blob-1 { top: 10%; left: 10%; width: 200px; height: 200px; background: #ff9a9e; border-radius: 40% 60% 70% 30%; }
+        .blob-2 { bottom: 20%; right: 10%; width: 250px; height: 250px; background: #a18cd1; border-radius: 60% 40% 30% 70%; }
+
+        @keyframes float { from { transform: translate(0, 0); } to { transform: translate(20px, 40px); } }
+
+        /* Glavna kartica - Stakleni efekat */
+        .card {
+            position: relative; z-index: 10;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 50px; border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center; max-width: 500px; width: 90%;
+            border: 1px solid rgba(255,255,255,0.8);
+            transform: translateY(20px); opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+
+        h1 {
+            font-family: 'Playfair Display', serif; color: #4a4a4a;
+            font-size: 3.5rem; margin: 0; letter-spacing: 2px;
+            background: -webkit-linear-gradient(45deg, #d299c2, #fef9d7);
+            -webkit-background-clip: text; 
+            color: #555; 
+        }
+
+        .name {
+            color: #d81b60; font-size: 4rem; margin: 10px 0;
+            text-transform: uppercase; letter-spacing: 5px;
+            font-family: 'Playfair Display', serif; font-style: italic;
+        }
+
+        .message {
+            color: #666; font-size: 1.1rem; line-height: 1.6; margin: 30px 0; font-weight: 400;
+        }
+
+        .highlight {
+            color: #c2185b; font-weight: bold; background: rgba(255,192,203,0.3);
+            padding: 2px 8px; border-radius: 5px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border: none; padding: 15px 40px; border-radius: 50px;
+            color: white; font-size: 1rem; letter-spacing: 2px; cursor: pointer;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(255, 154, 158, 0.4);
+        }
+
+        .btn:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255, 154, 158, 0.6); }
+
+        .hidden-content { display: none; margin-top: 20px; font-size: 0.9rem; color: #888; }
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="card">
+        <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: #999;">Danas je poseban dan</p>
+        <h1 class="name">KACCA</h1>
+        
+        <div class="message">
+            Srećan rođendan!<br>
+            Želim ti da uvek sijaš i da ti se sve želje ostvare. ✨<br><br>
+            I naravno, da ostaneš <span class="highlight">TROLLERČINA</span><br>
+            i ubedljivo <span class="highlight">najbolja doktorica</span> u RedM-u! 🩺
+        </div>
+
+        <button class="btn" onclick="celebrate()">PROSLAVI 🥂</button>
+        
+        <div class="hidden-content" id="extra-msg">Uživaj u svom danu! ❤️</div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://files.catbox.moe/5k9uiq.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function celebrate() {
+            var audio = document.getElementById('music');
+            audio.volume = 0.6; 
+            audio.play();
+
+            document.getElementById('extra-msg').style.display = 'block';
+            
+            // Konfete
+            var count = 200;
+            var defaults = {
+                origin: { y: 0.7 },
+                colors: ['#ff9a9e', '#fad0c4', '#d4af37', '#ffffff']
+            };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+    </script>
+</body>
+</html>
